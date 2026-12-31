@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 National Art Exhibition</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Bengali"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            appleOffWhite: '#F5F5F7',
+            appleBlack: '#1D1D1F',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #F5F5F7;
+      --ink-primary: #1D1D1F;
+      --ink-black: #000000;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-hairline: rgba(0, 0, 0, 0.06);
+      --glass-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.06), 0 4px 16px -4px rgba(0, 0, 0, 0.03), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html {
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient monochrome background orbs to make frosted glass blur visibly pop */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(180deg, #F5F5F7 0%, #EFEFF2 50%, #F5F5F7 100%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 46vw;
+      height: 46vw;
+      min-width: 320px;
+      min-height: 320px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(220, 220, 225, 0.55) 55%, rgba(245, 245, 247, 0) 75%);
+      animation: floatSlow 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 42vw;
+      height: 42vw;
+      min-width: 280px;
+      min-height: 280px;
+      top: 22%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(198, 198, 204, 0.5) 0%, rgba(235, 235, 240, 0.35) 55%, rgba(245, 245, 247, 0) 75%);
+      animation: floatSlow 26s ease-in-out infinite alternate-reverse;
+    }
+
+    .orb-3 {
+      width: 50vw;
+      height: 50vw;
+      min-width: 340px;
+      min-height: 340px;
+      bottom: -16%;
+      left: 18%;
+      background: radial-gradient(circle, rgba(210, 210, 216, 0.52) 0%, rgba(255, 255, 255, 0.7) 55%, rgba(245, 245, 247, 0) 75%);
+      animation: floatSlow 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(2.5%, 3.5%, 0) scale(1.06); }
+    }
+
+    /* Core Apple-like Glassmorphism Surface */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), 0 0 0 1px var(--glass-hairline);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.08), 0 6px 20px -4px rgba(0, 0, 0, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Scroll progress hairline */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: #000000;
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Nav pill active & hover states */
+    .nav-pill {
+      color: #1D1D1F;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .nav-pill:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: #000000;
+    }
+
+    .nav-pill.active {
+      background: #000000;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Interactive inline reference markers without altering text */
+    .ref-link {
+      color: #000000;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.3);
+      text-underline-offset: 3px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .ref-link:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+      text-decoration-color: #000000;
+    }
+
+    /* Footnote highlight pulse when jumped to */
+    @keyframes notePulse {
+      0% { background-color: rgba(0, 0, 0, 0.11); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
+      100% { background-color: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+    }
+
+    .note-highlight {
+      animation: notePulse 1.6s ease-out forwards;
+    }
+
+    /* Hide scrollbar for horizontal mobile nav pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Section scroll offset for sticky nav */
+    section[id], div[id^="note-"] {
+      scroll-margin-top: 5.5rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-[#1D1D1F] selection:bg-black selection:text-white">
+
+  <!-- Subtle Scroll-Progress Hairline -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Monochrome Background Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Sticky Frosted-Glass Top Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <nav class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-center" aria-label="Section Navigation">
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 max-w-full">
+        <a href="#sec-1" data-section="sec-1" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">এক</a>
+        <a href="#sec-2" data-section="sec-2" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">দুই</a>
+        <a href="#sec-3" data-section="sec-3" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">তিন</a>
+        <a href="#sec-4" data-section="sec-4" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">চার</a>
+        <a href="#sec-5" data-section="sec-5" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">পাঁচ</a>
+        <a href="#sec-6" data-section="sec-6" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">ছয়</a>
+        <a href="#sec-7" data-section="sec-7" class="nav-pill shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-medium">সাত</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 sm:space-y-8">
+
+    <!-- Minimalist Hero Card -->
+    <div class="glass-card rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center">
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-black leading-tight">26 National Art Exhibition</h1>
+    </div>
+
+    <!-- Section: এক -->
+    <section id="sec-1" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">এক</h2>
+      <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">১.১</span>
+          <div class="space-y-2">
+            <p class="font-medium text-black">২৬ তম জাতীয় চারুকলা প্রদর্শনীতে যে সকল মাধ্যম স্থান পাবে:</p>
+            <p>মাসব্যাপী প্রদর্শনীতে দ্বিমাত্রিক ও ত্রিমাত্রিক শিল্পকর্ম যেমন চিত্রকলা, ভাস্কর্য, ছাপচিত্র, গ্রাফিক ডিজাইন, কমিক্স, কারুশিল্প/কারুকলা, প্রাচ্যকলা, মৃৎশিল্প, আলোকচিত্র, স্থাপনাশিল্প, পারফরম্যান্স আর্ট, নিউ মিডিয়া আর্ট ও শিল্প বিষয়ক গবেষণা প্রবন্ধ ইত্যাদি স্থান পাবে।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: দুই -->
+    <section id="sec-2" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">দুই</h2>
+      <div class="space-y-5 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">২.১</span>
+          <div class="space-y-3 flex-1">
+            <p class="font-medium text-black">২৬ তম জাতীয় চারুকলা প্রদর্শনীতে যে সকল বিষয় স্থান পাবে:</p>
+            <ul class="space-y-1.5 pl-4 sm:pl-6">
+              <li>(ক) সাধারণ উন্মুক্ত বিষয়ক</li>
+              <li>(খ) কৃত্রিম বুদ্ধিমত্তা ও প্রযুক্তিভিত্তিক</li>
+              <li>(গ) অভিবাসনভিত্তিক</li>
+              <li>(ঘ) লোক<a href="#note-a" data-target="note-a" class="ref-link">[a]</a> ও নন-একাডেমিক শিল্পচর্চা</li>
+              <li>(ঙ) আর্ট স্কুলভিত্তিক গবেষণা প্রকল্প</li>
+              <li>(চ) শিল্প বিষয়ক গবেষণাধর্মী প্রবন্ধ গ্র্যান্ট</li>
+              <li>(ছ) আমন্ত্রিত জ্যেষ্ঠ শিল্পীদের প্রকল্প (প্রতিযোগিতার অংশ নয়)</li>
+              <li>(জ) গ্যালারি প্যাভিলিয়ন (প্রতিযোগিতার অংশ নয়)</li>
+            </ul>
+            <p class="pt-1">উপরে উল্লেখিত (ক-জ)  কিউরেটরিয়াল সাব ক্যাটাগরির বিষয় হিসেবে  বিবেচিত হবে।</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-2 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">২.২</span>
+          <p>প্রতিটি শিল্পকর্ম অন্তত একটি কিউরেটোরিয়াল সাব-ক্যাটাগরির সঙ্গে সঙ্গতিপূর্ণ হতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-2 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">২.৩</span>
+          <p>শিল্পকর্মের সাইজ উন্মুক্ত।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: তিন -->
+    <section id="sec-3" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">তিন</h2>
+      <div class="space-y-5 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.১</span>
+          <div class="space-y-2">
+            <p class="font-medium text-black">শিল্পীদের ক্ষেত্রে আবেদন পদ্ধতি: প্রদর্শনীতে অংশগ্রহণের জন্য কোন রেজিস্ট্রেশন ফি নেই।</p>
+            <p>প্রদর্শনীতে অংশগ্রহণের জন্য অনলাইন আবেদন করতে হবে।  আবেদন ফর্মের লিংক: (........)। অসম্পূর্ণ ফর্ম গ্রহণযোগ্য হবেনা। ফর্ম পূরণে সমস্যা হলে ই-মেইল ঠিকানায় (nationalartexhibition@shilpokola.gov.bd) যোগাযোগ করতে  হবে।</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.২</span>
+          <div class="space-y-3 flex-1">
+            <p class="font-medium text-black">এন্ট্রি ফর্মে যা যা দিতে হবে:</p>
+            <div class="space-y-2.5 pl-1 sm:pl-2">
+              <p>(ক)  শিল্পীর সিভি সর্বোচ্চ ২ পৃষ্ঠার মধ্যে জমা দিতে হবে। পূর্ববর্তী কাজের পোর্টফোলিও সর্বোচ্চ ৫  এমবি, সর্বোচ্চ ১০টি ছবি) সংযুক্ত করতে হবে।</p>
+              <p>(খ)  প্রত্যেক শিল্পী ১-৫টি শিল্পকর্ম জমা দিতে পারবেন; সিরিজভিত্তিক কাজের ক্ষেত্রে   সর্বোচ্চ  ১-৩ টি সিরিজ জমা দিতে পারবেন। শিল্পকর্ম সাম্প্রতিক (২০২৩-২০২৭) হতে হবে।</p>
+              <p>(গ)  প্রতিটি শিল্পকর্মের ক্ষেত্রে শিরোনাম, নির্মাণসাল, মাধ্যম ও মাত্রা উল্লেখ করতে হবে।</p>
+              <p>(ঘ) শিল্পকর্মের রঙিন আলোকচিত্র/ডিজিটাল ইমেজ জমা দিতে হবে। রঙিন আলোকচিত্র 5R সাইজের হতে হবে।</p>
+
+              <div class="pt-1 space-y-1.5">
+                <p>(ঙ) শিল্পকর্মের আলোকচিত্র জমাদানের ক্ষেত্রে:</p>
+                <ul class="space-y-1 pl-4 sm:pl-6">
+                  <li>-  ১টি পূর্ণাঙ্গ (Full Vie</li>
+                  <li>-  ১টি বিস্তারিত (Detail View) চিত্র</li>
+                  <li>- ভাস্কর্য বা ইনস্টলেশনের ক্ষেত্রে একাধিক দিক থেকে ধারণকৃত চিত্র (তিন পাশের দৃশ্য)</li>
+                </ul>
+              </div>
+
+              <div class="pt-1 space-y-1.5">
+                <p class="pl-2 sm:pl-4">(চ) ভিডিও, পারফরম্যান্স বা অন্যান্য সময়ভিত্তিক মাধ্যমের ক্ষেত্রে:</p>
+                <ul class="space-y-1 pl-4 sm:pl-6">
+                  <li>- পারফরম্যান্স ভিডিও লিংক<a href="#note-b" data-target="note-b" class="ref-link">[b</a></li>
+                  <li>- ক্যাটালগের জন্য অন্তত ২টি স্থিরচিত্র (Still Image)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৩</span>
+          <p>শিল্পকর্মের ধারণা বা কনসেপ্ট নোট (সর্বোচ্চ ১৫০ শব্দ) সংযুক্ত করতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৪</span>
+          <p>শিল্পকর্ম পূর্বে অন্য কোনো প্রদর্শনীতে প্রদর্শিত হয়েছে কি না, তা উল্লেখ করতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৫</span>
+          <div class="space-y-1.5">
+            <p class="font-medium text-black">শিল্প গবেষকদের ক্ষেত্রে আবেদন পদ্ধতি:</p>
+            <p>আগ্রহী অংশগ্রহণকারীরা এন্ট্রি ফর্মে প্রথমে প্রবন্ধের সারসংক্ষেপ (Abstract) জমা দেবেন । নির্বাচিত প্রবন্ধসমূহ কিউরেটর/গবেষকের তত্ত্বাবধানে চূড়ান্তভাবে সম্পন্ন করা হবে। এ কর্মসূচিতে সর্বমোট ৫ জন লেখক নির্বাচিত হবেন।</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৬</span>
+          <p>গবেষণাধর্মী প্রবন্ধ বিষয়: সমকালীন ও ইতিহাসনির্ভর শিল্পের সামাজিক/রাজনৈতিক/সাংস্কৃতিক সংলাপ ইত্যাদি বিষয়ক প্রবন্ধ।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৪</span>
+          <p>বিক্রয়যোগ্য<a href="#note-c" data-target="note-c" class="ref-link">[c]</a> শিল্পকর্মের ক্ষেত্রে মূল্য উল্লেখ করতে হবে। বিক্রির জন্য হলে শিল্পকর্মর মূল্য  কথায় ও অংকে লিখতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৩.৫</span>
+          <p>প্রতিযোগিতার জন্য অথবা প্রতিযোগিতার জন্য নয়, নিবন্ধ ফর্মে উল্লেখ করতে হবে।</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: চার -->
+    <section id="sec-4" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">চার</h2>
+      <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৩</span>
+          <p>বয়সসীমা: ১৮ বছর থেকে তদূর্ধ্ব বাংলাদেশের সকল শিল্পী অংশগ্রহণ করতে পারবেন।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৪</span>
+          <p>কোনো শিল্পকর্ম সংগ্রাহকদের দ্বারা নির্বাচিত হলে পরবর্তী প্রক্রিয়ার জন্য সংশ্লিষ্ট শিল্পীর সঙ্গে যোগাযোগ করা হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৫</span>
+          <p>ইতোপূর্বে বাংলাদেশ শিল্পকলা একাডেমির প্রদর্শনীতে অতীতে প্রদর্শিত হয়েছে এমন শিল্পকর্ম গ্রহণযোগ্য হবেনা।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৬</span>
+          <p>অংশগ্রহণকারীকে অবশ্যই বাংলাদেশের নাগরিক হতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৭</span>
+          <p>প্রদর্শনীতে বিক্রয়লব্ধ শিল্পকর্মের মূল্য থেকে শতকরা ২০/= (বিশ) টাকা হারে বাংলাদেশ শিল্পকলা একাডেমিকে কমিশন প্রদান করতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৮</span>
+          <p>প্রদর্শনীর জন্য জমাকৃত কোন শিল্পকর্ম ক্ষতিগ্রস্ত হলে একাডেমি তার ক্ষতিপূরণ দিতে বাধ্য থাকবে না। তবে কোন প্রকার ক্ষতি যাতে না হয় সে বিষয়ে পূর্ণ সতর্কতা অবলম্বন করা হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.৯</span>
+          <p>প্রদর্শনীর জন্য জমা দেওয়া যে কোন শিল্পকর্মের আলোকচিত্র মুদ্রণ ও পুনর্মুদ্রণের অধিকার শিল্পকলা একাডেমির থাকবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১০</span>
+          <p>যেকোন শিল্পকর্মের ক্ষেত্রে নির্ধারিত নীতিমালা অনুযায়ী শর্ত পূরণ না করে ফর্ম জমা দিলে তা   শিল্পকর্ম নির্বাচন কমিটির কাছে উপস্থাপন করা হবেনা।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১১</span>
+          <p>আবেদন অনলাইন ফর্ম ঘোষিত নির্দিষ্ট সময়ের মধ্যে পূরণ করতে হবে। নির্দিষ্ট সময়ের পরে কোনো আবেদন গ্রহণ করা হবেনা।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১২</span>
+          <p>জুরি বোর্ড কর্তৃক নির্বাচিত শিল্পীদের তালিকা বাংলাদেশ শিল্পকলা একাডেমির ওয়েবসাইটে প্রকাশ করা হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১৩</span>
+          <p>নির্বাচিত মূল শিল্প কর্মটি প্রদর্শনীর উপযোগী করে একাডেমি কর্তৃক ঘোষিত নির্দিষ্ট সময়ের মধ্যে বাংলাদেশ শিল্পকলা একাডেমির জাতীয় চিত্রশালা ভবনে নিজ দায়িত্বে জমা দিতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১৪</span>
+          <p>স্থাপনা, পারফরম্যান্স ও কিউরেটেড প্রকল্পে মনোনীত শিল্পীদের কিউরেটর ও বাংলাদেশ শিল্পকলা একাডেমি মনোনীত দায়িত্বশীল কর্মকর্তা নিয়মিত যোগাযোগ ও সহযোগিতার মাধ্যমে  নির্দিষ্ট সময়ের মধ্যে প্রকল্প স্থাপনা সম্পন্ন করতে হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১৫</span>
+          <p>প্রদর্শনী সমাপ্তির পর শিল্পীকে তাঁর সম্মানী ও সনদপত্র সংগ্রহ করতে হবে। প্রদর্শনী সমাপ্তির তারিখ থেকে ১৫ (পনেরো) দিনের মধ্যে সংশ্লিষ্ট শিল্পকর্ম নিজ দায়িত্বে সংগ্রহ করে নিতে হবে। নির্ধারিত সময়ের মধ্যে শিল্পকর্ম সংগ্রহ করা না হলে, পরবর্তী সময়ে কোনো শিল্পকর্ম ক্ষতিগ্রস্ত হলে সে বিষয়ে বাংলাদেশ শিল্পকলা একাডেমি কোনো দায়ভার গ্রহণ করবে না। এ ছাড়া, নির্ধারিত সময়ের মধ্যে শিল্পকর্ম সংগ্রহ না করলে সংশ্লিষ্ট শিল্পীকে সম্মানীর অর্থ প্রদান করা হবে না।<a href="#note-d" data-target="note-d" class="ref-link">[d]</a></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৪.১৬</span>
+          <p>নির্দিষ্ট সময়ের মধ্যে শিল্পকর্ম ফেরত না নিলে উক্ত শিল্পকর্মের স্বত্ব বা কপিরাইট শিল্পীর নিকট থাকবে না এবং শিল্পী পরবর্তীতে শিল্পকলা একাডেমির কোন প্রদর্শনীতে অংশগ্রহণ করতে পারবেন না।</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: পাঁচ -->
+    <section id="sec-5" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">পাঁচ</h2>
+      <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৫.১</span>
+          <div class="space-y-2">
+            <p class="font-medium text-black">২৬তম জাতীয় চারুকলা প্রদর্শনী ২০২৭-এর পুরস্কারসমূহ:</p>
+            <p>১ম গ্র্যান্ট পুরষ্কার হিসেবে ১টি গোল্ড মেডেল, সম্মানী এবং ইন্সটলেশন বাবদ খরচ, ২য় শ্রেষ্ঠ পুরষ্কার হিসেবে ১টি রৌপ্য মেডেল, সম্মানী এবং ইন্সটলেশন বাবদ খরচ  এবং ৩য় শ্রেষ্ঠ পুরষ্কার হিসেবে ১টি ব্রোঞ্জ মেডেল, সম্মানী এবং ইন্সটলেশন বাবদ খরচ প্রদান করা হবে। ৭ টি বিশেষ সম্মানসূচক এওয়ার্ড, সম্মানী এবং ইন্সটলেশন বাবদ খরচ প্রদান করা হবে। অংশগ্রহণকারী প্রত্যেক শিল্পীকে সনদপত্র প্রদান করা হবে।</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৫.২</span>
+          <p>শিল্পকর্ম নির্বাচন কমিটি এবং পুরস্কার নির্ধারণ বিষয়ক বিচারকমণ্ডলীর সদস্যবৃন্দ ব্যতীত বাংলাদেশের সকল শিল্পী প্রতিযোগিতায় অংশগ্রহণ করতে পারবেন। শিল্পকর্ম নির্বাচন কমিটি ও বিচারকমণ্ডলীর সদস্যগণ আমন্ত্রিত শিল্পী হিসেবে প্রদর্শনীতে অংশগ্রহণ করতে পারবেন।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৫.৩</span>
+          <p>প্রতিযোগিতার জন্য নয় একথা উল্লেখ না থাকলে প্রদর্শনীর উদ্দেশ্যে জমা সকল শিল্পকর্মই প্রতিযোগিতার জন্য বলে বিবেচিত হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৫.৪</span>
+          <p>প্রদর্শনীর জন্য শিল্পকর্ম নির্বাচনের ব্যাপারে বাংলাদেশ শিল্পকলা একাডেমি এবং একাডেমিক কর্তৃক গঠিত শিল্পকর্ম নির্বাচন কমিটি এবং পুরস্কারের ব্যাপারে বিচারকমণ্ডলী সর্বপ্রকার দায়িত্বও ক্ষমতাপ্রাপ্ত এবং তাঁদের সিদ্ধান্তই চূড়ান্ত বলে বিবেচিত হবে। অংশগ্রহণকারী শিল্পী অথবা অন্য কারো এ সম্পর্কে কোন অভিযোগ বা প্রতিবাদ কোন ক্রমেই গ্রহণযোগ্য হবে না।</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: ছয় -->
+    <section id="sec-6" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">ছয়</h2>
+      <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৬.১</span>
+          <p>প্রদর্শনীর জন্য নির্বাচিত শিল্পকর্মের আলোকেচিত্রের সাথে মূল শিল্পকর্মের মান যথাযথ না হলে সেসব শিল্পকর্ম বাতিল বলে বিবেচিত হবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: সাত -->
+    <section id="sec-7" class="glass-card rounded-3xl p-6 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-semibold text-black pb-4 mb-5 border-b border-black/10">সাত</h2>
+      <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#1D1D1F]">
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৭.১</span>
+          <p>প্রদর্শনীর জন্য যাঁরা শিল্পকর্ম প্রেরণ করবেন তাঁরা উপরোক্ত নীতিমালা ও প্রয়োজনবোধে পরবর্তীকালে এই নীতিমালা সংশোধন ও সম্প্রাসারণ মানতে স্বীকৃত হয়েছেন বলে বিবেচিত হবে।</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-1.5 sm:gap-5 pt-3 border-t border-black/[0.05]">
+          <span class="font-semibold text-black shrink-0 sm:w-12">৭.২</span>
+          <p>প্রদর্শনী সংক্রান্ত সকল যোগাযোগ পরিচালক, চারুকলা বিভাগ, বাংলাদেশ শিল্পকলা একাডেমি, ১৪/৩ সেগুনবাগিচা, রমনা, ঢাকা-১০০০ এই ঠিকানায় করতে হবে।</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Block -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[15px] sm:text-base font-medium text-black">
+        <div class="rounded-2xl bg-white/60 border border-black/[0.06] px-5 py-4">ইমেইল-</div>
+        <div class="rounded-2xl bg-white/60 border border-black/[0.06] px-5 py-4">মোবাইল নম্বর-</div>
+      </div>
+    </div>
+
+    <!-- Footnotes / Annotations Panel -->
+    <aside class="glass-card rounded-3xl p-6 sm:p-8 space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#1D1D1F]">
+      <div id="note-a" class="rounded-2xl bg-white/55 border border-black/[0.06] px-4 py-3 transition-colors duration-300">
+        <span class="font-semibold text-black">[a]</span>লোক শিল্প
+      </div>
+      <div id="note-b" class="rounded-2xl bg-white/55 border border-black/[0.06] px-4 py-3 transition-colors duration-300">
+        <span class="font-semibold text-black">[b]</span>If work is video art, applicant should submit link. If its a new unperformed Performance Idea, then submit probable sketches, with detail descriptions of space and materials used, or suggestive video teaser. Its a Govt institution and we have limitations of its usage.
+      </div>
+      <div id="note-c" class="rounded-2xl bg-white/55 border border-black/[0.06] px-4 py-3 transition-colors duration-300">
+        <span class="font-semibold text-black">[c]</span>বিক্রয় যোগ‍্য শিল্পকর্ম কি প্রতিযোগিতার অংশগ্রহণ করতে পারবে?
+      </div>
+      <div id="note-d" class="rounded-2xl bg-white/55 border border-black/[0.06] px-4 py-3 transition-colors duration-300">
+        <span class="font-semibold text-black">[d]</span>(সকল অংশগ্রহণকারী শিল্পীকে ——xxxx——- টাকা সম্মানি ও ইন্সটলেশন বাবদ খরচ দেয়া হবে? )]w) চিত্র
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Interactive Script: Scroll Progress, Active Nav Highlight, and Footnote Jump Highlight -->
+  <script>
+    (function () {
+      const progressBar = document.getElementById('scroll-progress');
+      const navPills = document.querySelectorAll('.nav-pill');
+      const sections = document.querySelectorAll('section[id]');
+
+      // Update top scroll-progress hairline
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progressBar) {
+          progressBar.style.width = progress + '%';
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // Active section tracking via IntersectionObserver
+      const setActivePill = (sectionId) => {
+        navPills.forEach((pill) => {
+          if (pill.getAttribute('data-section') === sectionId) {
+            pill.classList.add('active');
+          } else {
+            pill.classList.remove('active');
+          }
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActivePill(entry.target.id);
+              }
+            });
+          },
+          {
+            rootMargin: '-20% 0px -65% 0px',
+            threshold: 0
+          }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // Highlight footnote card when clicking inline [a], [b, [c], [d] markers
+      document.querySelectorAll('.ref-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.classList.remove('note-highlight');
+            void targetEl.offsetWidth; // trigger reflow for animation replay
+            targetEl.classList.add('note-highlight');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
